@@ -1,4 +1,7 @@
 import { h } from '../../lib/dom.js';
+import { createDuelSection } from './duel-view.js';
+import { createOpenRangesLink } from './open-ranges-view.js';
+import { createRulesLink } from './rules-view.js';
 import {
   METHOD_NOTES,
   OUTS_PRESETS,
@@ -711,6 +714,7 @@ function createMethodsSection() {
  * @returns {{ element: HTMLElement, heading: HTMLElement }}
  */
 export function createTexasHoldemView() {
+  const duel = createDuelSection();
   const heading = h(
     'h1',
     { id: 'game-title', className: 'game-title route-title', tabindex: '-1' },
@@ -746,6 +750,9 @@ export function createTexasHoldemView() {
       ),
       h('p', { className: 'holdem-scope' }, PAGE_COPY.scope),
     ),
+    createRulesLink(),
+    createOpenRangesLink(),
+    duel.element,
     createQuickStats(),
     createFlopSection(),
     createRiverSection(),
@@ -756,5 +763,11 @@ export function createTexasHoldemView() {
     h('p', { className: 'holdem-disclaimer' }, PAGE_COPY.disclaimer),
   );
 
-  return { element, heading };
+  return {
+    element,
+    heading,
+    destroy() {
+      duel.destroy();
+    },
+  };
 }

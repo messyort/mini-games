@@ -20,6 +20,28 @@ test('a known game route is parsed with its game id', () => {
   });
 });
 
+test('a rules route points at the game it belongs to', () => {
+  assert.deepEqual(parseRoute('#/game/texas-holdem/rules'), {
+    name: 'rules',
+    gameId: 'texas-holdem',
+  });
+  assert.deepEqual(parseRoute('#/game/texas-holdem/rules/'), {
+    name: 'rules',
+    gameId: 'texas-holdem',
+  });
+});
+
+test('an open-ranges route points at the game it belongs to', () => {
+  assert.deepEqual(parseRoute('#/game/texas-holdem/open'), {
+    name: 'open',
+    gameId: 'texas-holdem',
+  });
+  assert.deepEqual(parseRoute('#/game/texas-holdem/open/'), {
+    name: 'open',
+    gameId: 'texas-holdem',
+  });
+});
+
 test('unknown routes become the not-found route', () => {
   assert.deepEqual(parseRoute('#/game/does-not-exist/extra'), { name: 'not-found' });
   assert.deepEqual(parseRoute('#/somewhere-else'), { name: 'not-found' });

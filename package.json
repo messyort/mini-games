@@ -6,6 +6,7 @@
   "description": "A small, mobile-first games and tools shelf.",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node scripts/test.mjs"
+    "test": "node scripts/test.mjs",
+    "extract:open": "node scripts/extract-open-ranges.mjs"
   }
 }

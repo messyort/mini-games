@@ -3,6 +3,8 @@ import { loadStoredGroupConfig } from './games/mama-mia/config.js';
 import { createMamaMiaView } from './games/mama-mia/view.js';
 import { createSession } from './games/mama-mia/session.js';
 import { createTexasHoldemView } from './games/texas-holdem/view.js';
+import { createOpenRangesPageView } from './games/texas-holdem/open-ranges-page-view.js';
+import { createRulesPageView } from './games/texas-holdem/rules-page-view.js';
 import { createHomeView } from './home/view.js';
 import { h } from './lib/dom.js';
 import { parseRoute } from './router.js';
@@ -10,6 +12,14 @@ import { parseRoute } from './router.js';
 const GAME_VIEWS = new Map([
   ['mama-mia', () => createMamaMiaView({ session: getSession('mama-mia') })],
   ['texas-holdem', () => createTexasHoldemView()],
+]);
+
+const RULES_VIEWS = new Map([
+  ['texas-holdem', () => createRulesPageView()],
+]);
+
+const OPEN_VIEWS = new Map([
+  ['texas-holdem', () => createOpenRangesPageView()],
 ]);
 
 const root = document.querySelector('#app');
@@ -61,6 +71,22 @@ function renderRoute(route) {
     if (game && createView) {
       view = createView();
       title = `${game.title} · MINI GAME`;
+    }
+  } else if (route.name === 'rules') {
+    const game = GAMES.find((item) => item.id === route.gameId);
+    const createRulesView = RULES_VIEWS.get(route.gameId);
+
+    if (game && createRulesView) {
+      view = createRulesView();
+      title = '德州扑克规则 · MINI GAME';
+    }
+  } else if (route.name === 'open') {
+    const game = GAMES.find((item) => item.id === route.gameId);
+    const createOpenView = OPEN_VIEWS.get(route.gameId);
+
+    if (game && createOpenView) {
+      view = createOpenView();
+      title = '翻前 Open 范围 · MINI GAME';
     }
   }
 

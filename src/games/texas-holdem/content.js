@@ -131,6 +131,7 @@ export const METHOD_NOTES = Object.freeze([
   '听牌概率用精确超几何概率：至少中一张补牌 = 1 − C(未现牌 − 补牌数, 发牌数) / C(未现牌, 发牌数)。',
   '听牌概率不使用 4/2 法则的近似值，补牌数应只计算净补牌。',
   '以上数字按统一组合口径重算；其他资料因统计范围不同，可能略有差异。',
+  '1v1 区域固定双方各两张底牌，枚举全部 C(48, 5) 种公共牌；主胜率按平局各算一半，具体花色会让结果略有变化。',
 ]);
 
 export const SOURCES = Object.freeze([
@@ -155,14 +156,21 @@ export const SOURCES = Object.freeze([
     url: 'https://upswingpokerespanol.com/cuales-son-las-probabilidades-de-flopear-cada-mano-de-poker/',
     note: '翻牌成牌概率的常见口径；本页按统一定义重新计算。',
   }),
+  Object.freeze({
+    id: 'rankmyhand-preflop',
+    title: 'Preflop Matchups',
+    publisher: 'RankMyHand',
+    url: 'https://www.rankmyhand.com/learn/preflop-matchups',
+    note: '翻牌前单挑胜率与平局统计的参考资料；具体花色会改变结果。',
+  }),
 ]);
 
 export const SOURCE_CHECKED_AT = '2026-12-28';
 
 export const PAGE_COPY = Object.freeze({
-  tagline: '先把成牌概率，查在前头。',
+  tagline: '规则、Open、概率、1v1，一页查清。',
   scope:
-    '这里算的是拿到指定底牌后，做出某种牌型或听牌成功的概率，不是对抗某位对手的胜率。',
+    'Open 范围来自本地快照；速查区算成牌与听牌概率；1v1 区域比较翻牌前权益胜率。',
   disclaimer:
     '概率描述的是长期频率，不代表下一手会发生什么。仅供概率学习与理性娱乐，不构成投注建议。',
 });
