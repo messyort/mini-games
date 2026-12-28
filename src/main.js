@@ -8,6 +8,7 @@ import { createRulesPageView } from './games/texas-holdem/rules-page-view.js';
 import { createHomeView } from './home/view.js';
 import { h } from './lib/dom.js';
 import { parseRoute } from './router.js';
+import { filterVisibleGames, loadSiteConfig } from './site/config.js';
 
 const GAME_VIEWS = new Map([
   ['mama-mia', () => createMamaMiaView({ session: getSession('mama-mia') })],
@@ -25,6 +26,7 @@ const OPEN_VIEWS = new Map([
 const root = document.querySelector('#app');
 const sessions = new Map();
 const homeState = { query: '' };
+let siteConfig = null;
 let activeView = null;
 
 function getSession(gameId) {
@@ -55,14 +57,42 @@ function createNotFoundView() {
   };
 }
 
+function visibleGames() {
+  return filterVisibleGames(GAMES, siteConfig);
+}
+
+function createHomeRouteView() {
+  return createHomeView({
+    games: GAMES,
+    config: siteConfig,
+    state: homeState,
+    onSiteConfigChange(nextConfig) {
+      siteConfig = nextConfig;
+    },
+  });
+}
+
 function renderRoute(route) {
   activeView?.destroy?.();
 
   let view;
   let title;
+  const requestedGame =
+    route.name === 'game' || route.name === 'rules' || route.name === 'open'
+      ? GAMES.find((item) => item.id === route.gameId)
+      : null;
+  const hiddenGame =
+    requestedGame !== null && !visibleGames().some((game) => game.id === requestedGame.id);
 
-  if (route.name === 'home') {
-    view = createHomeView({ games: GAMES, state: homeState });
+  if (route.name === 'home' || hiddenGame) {
+    if (hiddenGame) {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}#/`,
+      );
+    }
+    view = createHomeRouteView();
     title = 'MINI GAME · 手机小游戏';
   } else if (route.name === 'game') {
     const game = GAMES.find((item) => item.id === route.gameId);
@@ -102,16 +132,22 @@ function renderRoute(route) {
   view.heading?.focus({ preventScroll: true });
 }
 
-if (!window.location.hash) {
-  window.history.replaceState(
-    null,
-    '',
-    `${window.location.pathname}${window.location.search}#/`,
-  );
+async function start() {
+  siteConfig = await loadSiteConfig();
+
+  if (!window.location.hash) {
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${window.location.search}#/`,
+    );
+  }
+
+  window.addEventListener('hashchange', () => {
+    renderRoute(parseRoute(window.location.hash));
+  });
+
+  renderRoute(parseRoute(window.location.hash));
 }
 
-window.addEventListener('hashchange', () => {
-  renderRoute(parseRoute(window.location.hash));
-});
-
-renderRoute(parseRoute(window.location.hash));
+start();

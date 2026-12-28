@@ -179,6 +179,17 @@ a:focus-visible {
   animation: rise-in 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+.home__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-launcher {
+  flex: 0 0 auto;
+}
+
 .site-title {
   display: flex;
   flex-direction: column;
@@ -1719,6 +1730,137 @@ a:focus-visible {
   background: var(--ink);
   color: var(--paper);
   box-shadow: 0 16px 24px -20px rgba(33, 28, 22, 0.8);
+}
+
+.config-action:disabled,
+.config-close:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+
+.admin-section-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.77rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.admin-token-section,
+.admin-games-section {
+  padding-top: 18px;
+}
+
+.admin-token-section .config-copy {
+  margin-top: 6px;
+}
+
+.admin-label {
+  display: block;
+  margin: 15px 0 7px;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.admin-token-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.84rem;
+  line-height: 1.2;
+}
+
+.admin-token-input::placeholder {
+  color: #9a9081;
+}
+
+.admin-token-input:disabled {
+  opacity: 0.55;
+}
+
+.admin-help {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.65;
+}
+
+.admin-help--subtle {
+  font-size: 0.64rem;
+  opacity: 0.86;
+}
+
+.admin-link {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  margin-top: 2px;
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.admin-game-list {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-game {
+  --group-color: var(--green);
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.admin-game__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.admin-game__title {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.admin-game__meta {
+  color: var(--muted);
+  font-size: 0.65rem;
+  line-height: 1.45;
+}
+
+.admin-game-summary {
+  margin: 10px 0 0;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+
+.admin-status {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  color: var(--green);
+  font-size: 0.7rem;
+  line-height: 1.6;
 }
 
 body.is-card-fullscreen {

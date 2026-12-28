@@ -1,5 +1,7 @@
 import { h } from '../lib/dom.js';
 import { filterGames } from '../lib/search.js';
+import { createSiteAdminDialog } from '../site/admin-dialog.js';
+import { filterVisibleGames } from '../site/config.js';
 
 function createCardStack(game) {
   const cover = game.cover ?? {};
@@ -71,10 +73,21 @@ function createSearchEmpty(query, onClear) {
 }
 
 /**
- * @param {{ games: any[], state: { query: string } }} options
+ * @param {{
+ *   games: any[],
+ *   config?: { visibleGames: string[] } | null,
+ *   state: { query: string },
+ *   onSiteConfigChange?: (config: { visibleGames: string[] }) => void,
+ * }} options
  */
-export function createHomeView({ games, state }) {
+export function createHomeView({
+  games,
+  config = null,
+  state,
+  onSiteConfigChange = () => {},
+}) {
   let composing = false;
+  let currentConfig = config;
 
   const resultCount = h('span', {
     className: 'list-count',
@@ -153,7 +166,8 @@ export function createHomeView({ games, state }) {
 
   function renderResults() {
     const query = state.query ?? '';
-    const results = filterGames(games, query);
+    const visibleGames = filterVisibleGames(games, currentConfig);
+    const results = filterGames(visibleGames, query);
     const hasQuery = query.trim().length > 0;
 
     list.replaceChildren(...results.map(createGameCard));
@@ -172,13 +186,47 @@ export function createHomeView({ games, state }) {
     }
   }
 
+  const adminDialog = createSiteAdminDialog({
+    games,
+    currentConfig,
+    onConfigChange(nextConfig) {
+      currentConfig = nextConfig;
+      onSiteConfigChange(nextConfig);
+      renderResults();
+    },
+  });
+
+  const adminButton = h(
+    'button',
+    {
+      type: 'button',
+      className: 'config-launcher admin-launcher',
+      'aria-haspopup': 'dialog',
+      'aria-controls': 'site-admin-dialog',
+      onClick: () => adminDialog.open(),
+    },
+    h(
+      'span',
+      { className: 'config-launcher__icon', 'aria-hidden': 'true' },
+      h('i'),
+      h('i'),
+      h('i'),
+    ),
+    h('span', {}, '管理'),
+  );
+
   const element = h(
     'main',
     { className: 'page home', 'aria-labelledby': 'home-title' },
     h(
       'header',
       { className: 'home__hero' },
-      h('p', { className: 'eyebrow' }, 'POCKET ARCADE'),
+      h(
+        'div',
+        { className: 'home__topline' },
+        h('p', { className: 'eyebrow' }, 'POCKET ARCADE'),
+        adminButton,
+      ),
       heading,
       h('p', { className: 'home__lede' }, '挑一个游戏，马上开局。'),
     ),
@@ -195,9 +243,16 @@ export function createHomeView({ games, state }) {
       list,
       emptyHost,
     ),
+    adminDialog.element,
   );
 
   renderResults();
 
-  return { element, heading };
+  return {
+    element,
+    heading,
+    destroy() {
+      adminDialog.destroy();
+    },
+  };
 }
