@@ -2142,3 +2142,779 @@ body.is-card-fullscreen {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Texas Hold'em assistant */
+
+.holdem-page {
+  --holdem-felt: #21463c;
+  --holdem-felt-deep: #16352d;
+  --holdem-gold: #d5a161;
+  --holdem-card-line: rgba(33, 28, 22, 0.1);
+}
+
+.holdem-heading .game-tagline {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.holdem-starting {
+  margin: 14px 0 0;
+  padding: 9px 12px;
+  border: 1px solid rgba(35, 75, 62, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 253, 247, 0.52);
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.65;
+}
+
+.holdem-starting strong {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.holdem-scope {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  line-height: 1.65;
+}
+
+.holdem-section {
+  margin-top: clamp(32px, 7vh, 48px);
+}
+
+.holdem-section-head {
+  margin-bottom: 13px;
+}
+
+.holdem-section-head .eyebrow {
+  margin-bottom: 5px;
+}
+
+.holdem-section-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.55rem, 7vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.holdem-section-copy {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.holdem-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.holdem-stat {
+  display: flex;
+  min-height: 146px;
+  flex-direction: column;
+  padding: 14px 13px 13px;
+  border: 1px solid var(--holdem-card-line);
+  border-radius: 18px;
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(35, 75, 62, 0.08), transparent 70%),
+    linear-gradient(155deg, rgba(255, 253, 247, 0.96), rgba(255, 253, 247, 0.65));
+  box-shadow:
+    0 20px 34px -30px rgba(50, 35, 15, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.holdem-stat__eyebrow {
+  margin: 0;
+  color: var(--green);
+  font-size: 0.56rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+}
+
+.holdem-stat__value {
+  display: block;
+  margin-top: 9px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(1.85rem, 8.4vw, 2.25rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.holdem-stat__title {
+  margin: 9px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.73rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.holdem-stat__note {
+  margin: auto 0 0;
+  padding-top: 7px;
+  color: var(--muted);
+  font-size: 0.58rem;
+  line-height: 1.45;
+}
+
+.holdem-panel-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.holdem-panel {
+  padding: 15px 14px 8px;
+  border: 1px solid var(--holdem-card-line);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 253, 247, 0.92), rgba(255, 253, 247, 0.66));
+  box-shadow:
+    0 20px 34px -32px rgba(50, 35, 15, 0.64),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.holdem-panel__head {
+  margin-bottom: 8px;
+}
+
+.holdem-panel__kicker {
+  margin: 0;
+  color: var(--red-deep);
+  font-size: 0.54rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+.holdem-panel__title {
+  margin: 4px 0 0;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.holdem-panel__example {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.64rem;
+  line-height: 1.45;
+}
+
+.holdem-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.holdem-table th,
+.holdem-table td {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(33, 28, 22, 0.08);
+  vertical-align: top;
+}
+
+.holdem-table thead th {
+  padding-top: 0;
+  padding-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+}
+
+.holdem-table thead th:not(:first-child),
+.holdem-table__value {
+  text-align: right;
+}
+
+.holdem-table tbody tr:last-child th,
+.holdem-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.holdem-table tbody th {
+  padding-right: 10px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.holdem-table__label {
+  display: block;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.holdem-table__hint {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 0.57rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.holdem-table__value {
+  color: var(--ink);
+  font-size: 0.83rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.holdem-table__row--lead .holdem-table__label,
+.holdem-table__row--lead .holdem-table__value {
+  color: var(--green);
+}
+
+.holdem-table--compact {
+  font-size: 0.71rem;
+}
+
+.holdem-table--compact th,
+.holdem-table--compact td {
+  padding: 6px 0;
+}
+
+.holdem-footnote {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.64rem;
+  line-height: 1.65;
+}
+
+.holdem-overcard {
+  display: grid;
+  gap: 12px;
+}
+
+.holdem-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.holdem-rank-button {
+  min-height: 35px;
+  padding: 0 2px;
+  border: 1px solid rgba(33, 28, 22, 0.13);
+  border-radius: 10px;
+  background: rgba(255, 253, 247, 0.55);
+  color: var(--ink-soft);
+  font-size: 0.66rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.holdem-rank-button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--green);
+  color: var(--paper);
+  box-shadow: 0 10px 18px -14px rgba(24, 57, 47, 0.85);
+}
+
+.holdem-overcard__board {
+  padding: 16px 14px 15px;
+  border-radius: 20px;
+  background:
+    radial-gradient(90% 110% at 100% 0%, rgba(213, 161, 97, 0.15), transparent 55%),
+    linear-gradient(150deg, var(--holdem-felt), var(--holdem-felt-deep));
+  box-shadow:
+    0 24px 38px -28px rgba(20, 37, 30, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+}
+
+.holdem-overcard__hand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.holdem-mini-cards {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 5px;
+}
+
+.holdem-mini-card {
+  display: grid;
+  width: 42px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid rgba(33, 28, 22, 0.1);
+  border-radius: 8px;
+  background: #fffdf7;
+  box-shadow: 0 10px 16px -12px rgba(0, 0, 0, 0.8);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.08rem;
+  line-height: 1;
+}
+
+.holdem-mini-card--red {
+  color: var(--red-deep);
+}
+
+.holdem-overcard__meta {
+  min-width: 0;
+}
+
+.holdem-overcard__label {
+  display: block;
+  color: rgba(255, 253, 247, 0.58);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.holdem-overcard__name {
+  display: block;
+  margin-top: 2px;
+  color: #fffdf7;
+  font-family: var(--display);
+  font-size: 1.62rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.holdem-overcard__higher {
+  margin: 5px 0 0;
+  color: rgba(255, 253, 247, 0.7);
+  font-size: 0.63rem;
+  line-height: 1.5;
+}
+
+.holdem-meters {
+  display: grid;
+  gap: 13px;
+}
+
+.holdem-meter__head,
+.holdem-result__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.holdem-meter__head {
+  margin-bottom: 6px;
+  color: rgba(255, 253, 247, 0.7);
+  font-size: 0.65rem;
+}
+
+.holdem-meter__value {
+  color: #fffdf7;
+  font-size: 0.98rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.holdem-meter__track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.15);
+}
+
+.holdem-meter__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--holdem-gold);
+  transition: width 280ms ease;
+}
+
+.holdem-overcard__all {
+  margin-top: 10px;
+}
+
+.holdem-outs {
+  display: grid;
+  gap: 16px;
+  padding: 15px 14px 14px;
+  border: 1px solid var(--holdem-card-line);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 253, 247, 0.92), rgba(255, 253, 247, 0.66));
+  box-shadow:
+    0 20px 34px -32px rgba(50, 35, 15, 0.64),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.holdem-outs__control {
+  display: grid;
+  gap: 8px;
+}
+
+.holdem-outs__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.holdem-outs__count {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.85rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.holdem-range {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.holdem-outs__scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -6px;
+  color: var(--muted);
+  font-size: 0.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.holdem-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.holdem-preset {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid rgba(33, 28, 22, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.58);
+  color: var(--ink-soft);
+  font-size: 0.62rem;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.holdem-preset__count {
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.holdem-preset[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--green);
+  color: var(--paper);
+}
+
+.holdem-preset[aria-pressed="true"] .holdem-preset__count {
+  color: rgba(242, 236, 223, 0.72);
+}
+
+.holdem-streets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid rgba(33, 28, 22, 0.09);
+  border-radius: 12px;
+  background: rgba(33, 28, 22, 0.04);
+}
+
+.holdem-street {
+  min-height: 36px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 0.67rem;
+  font-weight: 650;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.holdem-street[aria-pressed="true"] {
+  background: rgba(255, 253, 247, 0.9);
+  box-shadow: 0 8px 14px -12px rgba(33, 28, 22, 0.7);
+  color: var(--ink);
+}
+
+.holdem-outs__context {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.61rem;
+  line-height: 1.55;
+}
+
+.holdem-outs__results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 9px;
+}
+
+.holdem-result {
+  min-width: 0;
+  padding: 11px 12px 12px;
+  border: 1px solid rgba(35, 75, 62, 0.08);
+  border-radius: 13px;
+  background: rgba(35, 75, 62, 0.055);
+}
+
+.holdem-result__head {
+  margin-bottom: 7px;
+}
+
+.holdem-result__label {
+  color: var(--muted);
+  font-size: 0.61rem;
+  line-height: 1.35;
+}
+
+.holdem-result__value {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.holdem-result .holdem-meter__track {
+  height: 5px;
+  background: rgba(35, 75, 62, 0.1);
+}
+
+.holdem-result .holdem-meter__fill {
+  background: var(--green);
+}
+
+.holdem-disclosure {
+  border: 1px solid var(--holdem-card-line);
+  border-radius: 16px;
+  background: rgba(255, 253, 247, 0.62);
+}
+
+.holdem-disclosure__summary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.holdem-disclosure__summary::-webkit-details-marker {
+  display: none;
+}
+
+.holdem-disclosure__summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  margin-right: 2px;
+  border-right: 1.5px solid var(--green);
+  border-bottom: 1.5px solid var(--green);
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+.holdem-disclosure[open] .holdem-disclosure__summary::after {
+  transform: rotate(225deg);
+}
+
+.holdem-disclosure__title {
+  flex: 1 1 auto;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.holdem-disclosure__aside {
+  flex: 0 1 auto;
+  color: var(--muted);
+  font-size: 0.58rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.holdem-disclosure__body {
+  padding: 0 13px 13px;
+  border-top: 1px solid rgba(33, 28, 22, 0.08);
+}
+
+.holdem-disclosure__body > .holdem-footnote {
+  margin-bottom: 0;
+}
+
+.holdem-dist {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.holdem-dist__row {
+  display: grid;
+  grid-template-columns: minmax(48px, auto) 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-height: 25px;
+}
+
+.holdem-dist__label {
+  color: var(--ink-soft);
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+
+.holdem-dist__value {
+  color: var(--ink);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.holdem-dist__track {
+  display: block;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(35, 75, 62, 0.08);
+}
+
+.holdem-dist__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(35, 75, 62, 0.56), var(--green));
+}
+
+.holdem-method-list {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-left: 1.1em;
+  color: var(--muted);
+  font-size: 0.64rem;
+  line-height: 1.65;
+}
+
+.holdem-sources {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(33, 28, 22, 0.08);
+}
+
+.holdem-sources__title {
+  margin: 0 0 9px;
+  color: var(--ink-soft);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+.holdem-source + .holdem-source {
+  margin-top: 11px;
+}
+
+.holdem-source__link {
+  color: var(--green);
+  font-size: 0.66rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 75, 62, 0.35);
+  text-underline-offset: 3px;
+}
+
+.holdem-source__publisher {
+  color: var(--muted);
+  font-size: 0.58rem;
+}
+
+.holdem-source__note {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.58rem;
+  line-height: 1.55;
+}
+
+.holdem-sources__date {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.57rem;
+  line-height: 1.5;
+}
+
+.holdem-disclaimer {
+  margin: clamp(30px, 6vh, 42px) 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(33, 28, 22, 0.1);
+  color: var(--muted);
+  font-size: 0.61rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 440px) {
+  .holdem-panel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (hover: hover) {
+  .holdem-rank-button:hover:not([aria-pressed="true"]),
+  .holdem-preset:hover:not([aria-pressed="true"]) {
+    border-color: rgba(35, 75, 62, 0.28);
+    background: rgba(255, 253, 247, 0.9);
+  }
+
+  .holdem-street:hover:not([aria-pressed="true"]) {
+    color: var(--ink);
+  }
+
+  .holdem-disclosure__summary:hover {
+    background: rgba(255, 253, 247, 0.55);
+  }
+
+  .holdem-source__link:hover {
+    color: var(--green-deep);
+    text-decoration-color: currentColor;
+  }
+}

@@ -2,12 +2,14 @@ import { GAMES } from './games/catalog.js';
 import { loadStoredGroupConfig } from './games/mama-mia/config.js';
 import { createMamaMiaView } from './games/mama-mia/view.js';
 import { createSession } from './games/mama-mia/session.js';
+import { createTexasHoldemView } from './games/texas-holdem/view.js';
 import { createHomeView } from './home/view.js';
 import { h } from './lib/dom.js';
 import { parseRoute } from './router.js';
 
 const GAME_VIEWS = new Map([
-  ['mama-mia', (session) => createMamaMiaView({ session })],
+  ['mama-mia', () => createMamaMiaView({ session: getSession('mama-mia') })],
+  ['texas-holdem', () => createTexasHoldemView()],
 ]);
 
 const root = document.querySelector('#app');
@@ -57,7 +59,7 @@ function renderRoute(route) {
     const createView = GAME_VIEWS.get(route.gameId);
 
     if (game && createView) {
-      view = createView(getSession(game.id));
+      view = createView();
       title = `${game.title} · MINI GAME`;
     }
   }

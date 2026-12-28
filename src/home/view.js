@@ -1,17 +1,27 @@
 import { h } from '../lib/dom.js';
 import { filterGames } from '../lib/search.js';
 
-function createCardStack() {
+function createCardStack(game) {
+  const cover = game.cover ?? {};
+
   return h(
     'div',
     { className: 'card-stack', 'aria-hidden': 'true' },
-    h('span', { className: 'stack-card stack-card--left' }, h('span', { className: 'stack-card__glyph' }, 'G')),
-    h('span', { className: 'stack-card stack-card--right' }, h('span', { className: 'stack-card__glyph' }, 'B')),
+    h(
+      'span',
+      { className: 'stack-card stack-card--left' },
+      h('span', { className: 'stack-card__glyph' }, cover.left ?? 'G'),
+    ),
+    h(
+      'span',
+      { className: 'stack-card stack-card--right' },
+      h('span', { className: 'stack-card__glyph' }, cover.right ?? 'B'),
+    ),
     h(
       'span',
       { className: 'stack-card stack-card--front' },
-      h('span', { className: 'stack-card__corner' }, '126'),
-      h('span', { className: 'stack-card__center' }, 'M'),
+      h('span', { className: 'stack-card__corner' }, cover.top ?? '126'),
+      h('span', { className: 'stack-card__center' }, cover.mark ?? 'M'),
     ),
   );
 }
@@ -36,7 +46,7 @@ function createGameCard(game) {
         ...(game.tags ?? []).map((tag) => h('span', { className: 'tag' }, tag)),
       ),
     ),
-    h('div', { className: 'game-card__art' }, createCardStack()),
+    h('div', { className: 'game-card__art' }, createCardStack(game)),
     h('span', { className: 'game-card__go', 'aria-hidden': 'true' }, '→'),
   );
 }
